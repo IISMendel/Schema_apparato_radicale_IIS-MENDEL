@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schema DSA - Apparato Radicale</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Neue', cursive;
+            font-size: 16px;
+            line-height: 1.8;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #2c3e50;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .key-points {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 6px solid #e74c3c;
+        }
+        
+        .key-points h2 {
+            color: #c0392b;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .key-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            list-style: none;
+        }
+        
+        .key-list li {
+            background: rgba(255,255,255,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #e74c3c;
+            font-weight: bold;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 3px solid #3498db;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 20px;
+            font-size: 1.6em;
+            font-weight: bold;
+        }
+        
+        .section-content {
+            padding: 25px;
+        }
+        
+        .zone-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #16a085;
+        }
+        
+        .zone-card h3 {
+            color: #0f5132;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+        
+        .zone-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .zone-detail {
+            background: rgba(255,255,255,0.6);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 3px solid #27ae60;
+        }
+        
+        .zone-detail strong {
+            color: #27ae60;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .custom-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            text-align: left;
+        }
+        
+        .custom-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+            background: #f8f9fa;
+        }
+        
+        .custom-table tr:nth-child(even) td {
+            background: #e8f4fd;
+        }
+        
+        .function-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .function-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 5px solid #f39c12;
+            text-align: center;
+        }
+        
+        .function-card h3 {
+            color: #d68910;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .function-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .comparison-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .comparison-item {
+            background: linear-gradient(135deg, #e0c3fc 0%, #9bb5ff 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 5px solid #8e44ad;
+        }
+        
+        .comparison-item h4 {
+            color: #6c3483;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            border: 2px solid #e74c3c;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.3em;
+        }
+        
+        .species-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .species-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 5px solid #16a085;
+        }
+        
+        .species-card h4 {
+            color: #0f5132;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .exam-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 6px solid #f39c12;
+        }
+        
+        .exam-questions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .question-list {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .question-list h4 {
+            color: #d68910;
+            margin-bottom: 15px;
+        }
+        
+        .question-list ol {
+            padding-left: 20px;
+        }
+        
+        .question-list li {
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .tips-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            text-align: center;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .tip-item {
+            background: rgba(255,255,255,0.4);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #16a085;
+        }
+        
+        .question-answer-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 5px solid #17a2b8;
+            overflow: hidden;
+        }
+        
+        .question {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+            padding: 20px;
+            font-weight: bold;
+        }
+        
+        .question h4 {
+            margin: 0;
+            font-size: 1.3em;
+        }
+        
+        .answer {
+            padding: 25px;
+            background: white;
+        }
+        
+        .answer p {
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .answer ul {
+            padding-left: 25px;
+        }
+        
+        .answer li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .comparison-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .exam-questions {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-answer-box {
+                margin-bottom: 20px;
+            }
+            
+            .answer ul {
+                padding-left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌳 APPARATO RADICALE</h1>
+            <p>Piante da Frutto - Schema per 5° Anno Agraria - Maturità 2025</p>
+        </div>
+        
+        <div class="content">
+            <!-- PUNTI CHIAVE -->
+            <div class="key-points">
+                <h2>🎯 PUNTI CHIAVE (da ricordare sempre)</h2>
+                <ul class="key-list">
+                    <li>✅ <strong>20% del peso</strong> totale della pianta</li>
+                    <li>✅ <strong>Crescita continua</strong> tutto l'anno (anche inverno)</li>
+                    <li>✅ <strong>3 funzioni principali:</strong> ancoraggio, assorbimento, riserva</li>
+                    <li>✅ <strong>Rapporto diretto</strong> con la chioma (più chioma = più radici)</li>
+                </ul>
+            </div>
+
+            <!-- ORGANIZZAZIONE APICE RADICALE -->
+            <div class="section">
+                <div class="section-header">
+                    🔍 ORGANIZZAZIONE DELL'APICE RADICALE
+                    <div style="font-size: 0.8em; opacity: 0.9;">(dall'estremità verso l'alto)</div>
+                </div>
+                <div class="section-content">
+                    <div class="zone-card">
+                        <h3>📍 1. CALIPTRA (Cuffia)</h3>
+                        <div class="zone-details">
+                            <div class="zone-detail"><strong>COS'È:</strong> Cappuccio protettivo all'apice</div>
+                            <div class="zone-detail"><strong>FUNZIONE:</strong> Protezione durante penetrazione nel terreno</div>
+                            <div class="zone-detail"><strong>PRODOTTA DA:</strong> Caliptrogeno</div>
+                        </div>
+                        <div class="warning-box">
+                            Se danneggiata → ingiallimenti fogliari + crescita ridotta
+                        </div>
+                    </div>
+
+                    <div class="zone-card">
+                        <h3>📍 2. ZONA MERISTEMATICA</h3>
+                        <div class="zone-details">
+                            <div class="zone-detail"><strong>COS'È:</strong> Cellule in continua divisione</div>
+                            <div class="zone-detail"><strong>FUNZIONE:</strong> Crescita verso il basso</div>
+                            <div class="zone-detail"><strong>COME:</strong> Segue gravità (geotropismo)</div>
+                            <div class="zone-detail"><strong>MECCANISMO:</strong> <strong>Statoliti</strong> (granuli di amido) percepiscono gravità</div>
+                        </div>
+                    </div>
+
+                    <div class="zone-card">
+                        <h3>📍 3. ZONA LISCIA (Differenziazione)</h3>
+                        <div class="zone-details">
+                            <div class="zone-detail"><strong>COS'È:</strong> Cellule smettono di dividersi</div>
+                            <div class="zone-detail"><strong>FUNZIONE:</strong> Specializzazione dei tessuti</div>
+                            <div class="zone-detail"><strong>RISULTATO:</strong> Formazione tessuti definitivi</div>
+                        </div>
+                    </div>
+
+                    <div class="zone-card">
+                        <h3>📍 4. ZONA PILIFERA</h3>
+                        <div class="zone-details">
+                            <div class="zone-detail"><strong>COS'È:</strong> Area con peli radicali</div>
+                            <div class="zone-detail"><strong>FUNZIONE:</strong> <strong>ASSORBIMENTO</strong> acqua e nutrienti</div>
+                            <div class="zone-detail"><strong>IMPORTANZA:</strong> Zona più attiva per nutrizione pianta</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STRUTTURA PRIMARIA -->
+            <div class="section">
+                <div class="section-header">
+                    🏗️ STRUTTURA PRIMARIA (dall'esterno verso interno)
+                </div>
+                <div class="section-content">
+                    <div class="table-container">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>STRATO</th>
+                                    <th>ORIGINE</th>
+                                    <th>FUNZIONE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>RIZODERMA</strong></td>
+                                    <td>Protoderma</td>
+                                    <td>Protezione (epidermide radice)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CILINDRO CORTICALE</strong></td>
+                                    <td>-</td>
+                                    <td>Accumulo sostanze di riserva</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CILINDRO CENTRALE</strong></td>
+                                    <td>Procambio</td>
+                                    <td>Trasporto (midollo + vasi)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>🔬 Tessuti Specializzati</h4>
+                        <p><strong>PROCAMBIO</strong> → forma <strong>protoxilema</strong> e <strong>protoforema</strong> (trasporto)</p>
+                        <p><strong>Collegamento diretto</strong> con cilindro centrale del fusto</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LE 4 FUNZIONI -->
+            <div class="section">
+                <div class="section-header">
+                    ⚙️ LE 4 FUNZIONI PRINCIPALI
+                </div>
+                <div class="section-content">
+                    <div class="function-grid">
+                        <div class="function-card">
+                            <span class="function-icon">🔗</span>
+                            <h3>1. ANCORAGGIO</h3>
+                            <p><strong>Stabilizza</strong> la pianta nel terreno</p>
+                            <div class="warning-box">Portainnesti deboli = serve tutore</div>
+                        </div>
+
+                        <div class="function-card">
+                            <span class="function-icon">💧</span>
+                            <h3>2. ASSORBIMENTO</h3>
+                            <p><strong>Acqua</strong> + <strong>sostanze nutritive</strong> dal terreno</p>
+                            <p><strong>Trasporto</strong> verso parte aerea</p>
+                            <p><strong>Zona attiva:</strong> Peli radicali</p>
+                        </div>
+
+                        <div class="function-card">
+                            <span class="function-icon">🍯</span>
+                            <h3>3. RISERVA</h3>
+                            <p><strong>Stoccaggio:</strong> Zuccheri + amidi</p>
+                            <p><strong>Uso:</strong> Risveglio vegetativo, fioritura</p>
+                            <p><strong>Dove:</strong> Cilindro corticale</p>
+                        </div>
+
+                        <div class="function-card">
+                            <span class="function-icon">🧪</span>
+                            <h3>4. SINTESI</h3>
+                            <p><strong>FITORMONI:</strong> Regolano crescita</p>
+                            <p><strong>ALCALOIDI:</strong> Difesa e metabolismo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TIPOLOGIE DI RADICI -->
+            <div class="section">
+                <div class="section-header">
+                    🌱 TIPOLOGIE DI RADICI (importante per Maturità)
+                </div>
+                <div class="section-content">
+                    <div class="comparison-box">
+                        <div class="comparison-item">
+                            <h4>RADICI PERMANENTI (Strutturali)</h4>
+                            <ul style="text-align: left; padding-left: 20px;">
+                                <li><strong>Diametro:</strong> Maggiore</li>
+                                <li><strong>Crescita:</strong> Indeterminata, veloce</li>
+                                <li><strong>Durata:</strong> Pluriennale</li>
+                                <li><strong>Funzione:</strong> Sostegno e trasporto</li>
+                            </ul>
+                        </div>
+
+                        <div class="comparison-item">
+                            <h4>RADICI EFFIMERE (Assorbenti)</h4>
+                            <ul style="text-align: left; padding-left: 20px;">
+                                <li><strong>Diametro:</strong> Minore</li>
+                                <li><strong>Crescita:</strong> Determinata</li>
+                                <li><strong>Durata:</strong> Stagionale</li>
+                                <li><strong>Funzione:</strong> Assorbimento attivo</li>
+                                <li><strong>Speciale:</strong> Prime colonizzate da <strong>micorrize</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INNESTI E PORTAINNESTI -->
+            <div class="section">
+                <div class="section-header">
+                    🔄 INNESTI E PORTAINNESTI (tema frequente alla Maturità)
+                </div>
+                <div class="section-content">
+                    <div class="highlight-box">
+                        <h4>COS'È L'INNESTO</h4>
+                        <p><strong>Unione</strong> di due parti di piante diverse</p>
+                        <p><strong>PORTAINNESTO</strong> (soggetto) = radici + base fusto</p>
+                        <p><strong>MARZA/NESTO</strong> (oggetto) = parte aerea + frutti</p>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>VANTAGGIO</th>
+                                    <th>SPIEGAZIONE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Precocità</strong></td>
+                                    <td>Entrata in produzione anticipata</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Controllo vigore</strong></td>
+                                    <td>Piante più contenute e gestibili</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Resistenza</strong></td>
+                                    <td>A malattie, siccità, terreni difficili</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Adattamento</strong></td>
+                                    <td>A condizioni pedoclimatiche specifiche</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Qualità</strong></td>
+                                    <td>Migliore qualità dei frutti</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="comparison-box">
+                        <div class="comparison-item">
+                            <h4>PORTAINNESTO FRANCO</h4>
+                            <p>Stesso seme della varietà</p>
+                            <p>➜ Pianta vigorosa</p>
+                            <p>➜ Entrata in produzione tardiva</p>
+                        </div>
+
+                        <div class="comparison-item">
+                            <h4>PORTAINNESTO CLONALE</h4>
+                            <p>Da propagazione vegetativa</p>
+                            <p>➜ Caratteristiche uniformi</p>
+                            <p>➜ Caratteristiche controllate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SVILUPPO -->
+            <div class="section">
+                <div class="section-header">
+                    🌍 CARATTERISTICHE DELLO SVILUPPO (dati per esame)
+                </div>
+                <div class="section-content">
+                    <div class="highlight-box">
+                        <h4>ESPANSIONE TIPICA</h4>
+                        <p><strong>Profondità:</strong> Generalmente entro <strong>1 metro</strong></p>
+                        <p><strong>Estensione laterale:</strong> Fino a <strong>4-5 metri</strong></p>
+                        <p><strong>Oltre la chioma:</strong> Si estendono oltre la proiezione della chioma</p>
+                    </div>
+
+                    <div class="zone-card">
+                        <h3>DINAMICHE DI CRESCITA</h3>
+                        <div class="zone-details">
+                            <div class="zone-detail"><strong>Ricambio annuale:</strong> Decine di quintali/ha</div>
+                            <div class="zone-detail"><strong>Velocità:</strong> Radici piccole > radici grandi</div>
+                            <div class="zone-detail"><strong>Nei frutteti:</strong> Crescita rapida iniziale</div>
+                            <div class="zone-detail"><strong>Influenze:</strong> Potatura, umidità, carboidrati</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ESEMPI PRATICI -->
+            <div class="section">
+                <div class="section-header">
+                    📊 ESEMPI PRATICI PER SPECIE (utile per orale)
+                </div>
+                <div class="section-content">
+                    <div class="species-grid">
+                        <div class="species-card">
+                            <h4>🍇 VITE</h4>
+                            <p><strong>Portainnesto:</strong> Vite americana (resistente fillossera)</p>
+                            <p><strong>Radici:</strong> Fascicolate (da barbatella) o fittonanti (da seme)</p>
+                        </div>
+
+                        <div class="species-card">
+                            <h4>🍒 CILIEGIO</h4>
+                            <p><strong>Franco:</strong> Vigorosa, tutti terreni, tardiva</p>
+                            <p><strong>GiSelA 5-6:</strong> Controllo vigore, precocità</p>
+                        </div>
+
+                        <div class="species-card">
+                            <h4>🍎 MELO</h4>
+                            <p><strong>Franco:</strong> Grande sviluppo, tardiva</p>
+                            <p><strong>East Malling:</strong> M9, M26, M111 - diversi gradi vigore</p>
+                        </div>
+
+                        <div class="species-card">
+                            <h4>🍐 PERO</h4>
+                            <p><strong>Franco:</strong> Vigoria elevata</p>
+                            <p><strong>Cotogno:</strong> BA29, Emc, Sydo - controllo vigore</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DOMANDE E RISPOSTE MATURITÀ -->
+            <div class="exam-section">
+                <h2 style="color: #d68910; text-align: center;">🎓 DOMANDE E RISPOSTE MATURITÀ</h2>
+                
+                <!-- DOMANDE TEORICHE -->
+                <div style="margin-bottom: 40px;">
+                    <h3 style="color: #c0392b; text-align: center; margin-bottom: 25px;">📚 DOMANDE TEORICHE</h3>
+                    
+                    <div class="question-answer-box">
+                        <div class="question">
+                            <h4>1️⃣ Descrivi l'organizzazione dell'apice radicale</h4>
+                        </div>
+                        <div class="answer">
+                            <p><strong>RISPOSTA:</strong> L'apice radicale presenta un'organizzazione specifica dall'estremità verso l'alto:</p>
+                            <ul>
+                                <li><strong>CALIPTRA</strong>: Struttura protettiva costituita da cellule prodotte dal caliptrogeno, protegge l'apice durante la penetrazione nel terreno</li>
+                                <li><strong>ZONA MERISTEMATICA</strong>: Tessuto in continua divisione che permette la crescita verso il basso seguendo i richiami gravitazionali grazie agli statoliti</li>
+                                <li><strong>ZONA LISCIA</strong>: Area di differenziazione dove le cellule cessano la divisione e si specializzano</li>
+                                <li><strong>ZONA PILIFERA</strong>: Caratterizzata dai peli radicali che svolgono l'assorbimento di acqua e nutrienti</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="question-answer-box">
+                        <div class="question">
+                            <h4>2️⃣ Spiega le funzioni dell'apparato radicale</h4>
+                        </div>
+                        <div class="answer">
+                            <p><strong>RISPOSTA:</strong> L'apparato radicale svolge quattro funzioni fondamentali:</p>
+                            <ul>
+                                <li><strong>ANCORAGGIO</strong>: Stabilizza la pianta nel terreno fornendo supporto meccanico. Portainnesti deboli richiedono tutori artificiali</li>
+                                <li><strong>ASSORBIMENTO E TRASPORTO</strong>: Assorbe acqua e sostanze nutritive dal terreno e le trasporta alla parte aerea attraverso i tessuti vascolari specializzati</li>
+                                <li><strong>ACCUMULO DI RISERVA</strong>: Immagazzina sostanze nutritive (zuccheri e amidi) utilizzate nei periodi di maggiore necessità metabolica</li>
+                                <li><strong>SINTESI BIOCHIMICA</strong>: Produce fitormoni (regolatori di crescita) e alcaloidi (composti difensivi)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="question-answer-box">
+                        <div class="question">
+                            <h4>3️⃣ Illustra i vantaggi dell'uso dei portainnesti</h4>
+                        </div>
+                        <div class="answer">
+                            <p><strong>RISPOSTA:</strong> I portainnesti offrono numerosi vantaggi nella frutticoltura moderna:</p>
+                            <ul>
+                                <li><strong>PRECOCITÀ</strong>: Anticipano l'entrata in produzione rispetto alle piante franche</li>
+                                <li><strong>CONTROLLO DEL VIGORE</strong>: Permettono di ottenere piante più contenute e gestibili, facilitando potatura e raccolta</li>
+                                <li><strong>RESISTENZA</strong>: Conferiscono resistenza a malattie, parassiti, siccità e condizioni pedoclimatiche avverse</li>
+                                <li><strong>ADATTAMENTO</strong>: Permettono la coltivazione in terreni non favorevoli alla varietà prescelta</li>
+                                <li><strong>QUALITÀ</strong>: Migliorano la qualità dei frutti e aumentano la produttività</li>
+                                <li><strong>UNIFORMITÀ</strong>: I portainnesti clonali garantiscono caratteristiche uniformi nell'impianto</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="question-answer-box">
+                        <div class="question">
+                            <h4>4️⃣ Confronta radici permanenti ed effimere</h4>
+                        </div>
+                        <div class="answer">
+                            <p><strong>RISPOSTA:</strong> Le radici si distinguono in due tipologie principali:</p>
+                            <div class="comparison-table">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>CARATTERISTICA</th>
+                                            <th>RADICI PERMANENTI</th>
+                                            <th>RADICI EFFIMERE</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Denominazione</strong></td>
+                                            <td>Radici strutturali</td>
+                                            <td>Radici assorbenti</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Diametro</strong></td>
+                                            <td>Maggiore alla nascita</td>
+                                            <td>Minore</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Crescita</strong></td>
+                                            <td>Indeterminata, veloce estensione</td>
+                                            <td>Determinata</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Durata</strong></td>
+                                            <td>Pluriennale</td>
+                                            <td>Stagionale</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Funzione principale</strong></td>
+                                            <td>Sostegno e trasporto</td>
+                                            <td>Assorbimento attivo</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Micorrize</strong></td>
+                                            <td>Colonizzazione tardiva</td>
+                                            <td>Prime ad essere colonizzate</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOMANDE PRATICHE -->
+                <div>
+                    <h3 style="color: #c0392b; text-align: center; margin-bottom: 25px;">🔧 DOMANDE PRATICHE</h3>
+                    
+                    <div class="question-answer-box">
+                        <div class="question">
+                            <h4>1️⃣ Come scegliere il portainnesto per un terreno argilloso?</h4>
+                        </div>
+                        <div class="answer">
+                            <p><strong>RISPOSTA:</strong> Per terreni argillosi è necessario scegliere portainnesti con caratteristiche specifiche:</p>
+                            <ul>
+                                <li><strong>RESISTENZA AL RISTAGNO</strong>: Portainnesti tolleranti all'eccesso idrico e alla scarsa aerazione</li>
+                                <li><strong>APPARATO RADICALE ROBUSTO</strong>: Capace di penetrare terreni compatti</li>
+                                <li><strong>ESEMPI SPECIFICI:</strong>
+                                    <ul style="margin-left: 20px;">
+                                        <li><strong>Pesco:</strong> GF677 (ibrido pesco-mandorlo) resistente a terreni pesanti</li>
+                                        <li><strong>Melo:</strong> MM111 per terreni argillosi e calcarei</li>
+                                        <li><strong>Ciliegio:</strong> MaxMa Delbard 60 tollerante terreni argillosi</li>
+                                        <li><strong>Pero:</strong> Cotogno BA29 per buon adattamento</li>
+                                    </ul>
+                                </li>
+                                <li><strong>EVITARE:</strong> Portainnesti nanizzanti che richiedono terreni ben drenati</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="question-answer-box">
+                        <div class="question">
+                            <h4>2️⃣ Perché alcune varietà necessitano di tutori?</h4>
+                        </div>
+                        <div class="answer">
+                            <p><strong>RISPOSTA:</strong> La necessità di tutori dipende principalmente dal portainnesto utilizzato:</p>
+                            <ul>
+                                <li><strong>PORTAINNESTI DEBOLI</strong>: Portainnesti nanizzanti (es. M9 per il melo) hanno apparato radicale superficiale e meno sviluppato</li>
+                                <li><strong>RAPPORTO CHIOMA/RADICE</strong>: Squilibrio tra parte aerea vigorosa e apparato radicale limitato</li>
+                                <li><strong>CONDIZIONI AMBIENTALI</strong>: Vento forte può sradicare piante con ancoraggio insufficiente</li>
+                                <li><strong>FASE GIOVANILE</strong>: Piante giovani necessitano supporto fino al completo sviluppo radicale</li>
+                                <li><strong>ALTA DENSITÀ</strong>: Impianti intensivi con portainnesti nanizzanti richiedono sempre tutori</li>
+                                <li><strong>VANTAGGI DEI TUTORI</strong>: Permettono l'uso di portainnesti che conferiscono precocità e controllo del vigore</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="question-answer-box">
+                        <div class="question">
+                            <h4>3️⃣ Spiega il collegamento tra sviluppo radicale e produttività</h4>
+                        </div>
+                        <div class="answer">
+                            <p><strong>RISPOSTA:</strong> Esiste una relazione diretta e complessa tra apparato radicale e produttività:</p>
+                            <ul>
+                                <li><strong>RAPPORTO EQUILIBRATO</strong>: Apparato radicale rappresenta il 20% del peso totale della pianta in condizioni ottimali</li>
+                                <li><strong>ASSORBIMENTO NUTRITIVO</strong>: Radici sane → maggiore assorbimento → migliore nutrizione → alta produttività</li>
+                                <li><strong>RISERVE ENERGETICHE</strong>: Radici ben sviluppate accumulano più riserve per sostenere fioritura e allegagione</li>
+                                <li><strong>PORTAINNESTI E PRODUTTIVITÀ</strong>:
+                                    <ul style="margin-left: 20px;">
+                                        <li><strong>Vigoria inversamente proporzionale</strong>: Maggiore vigoria → entrata in produzione tardiva ma produzione elevata</li>
+                                        <li><strong>Portainnesti nanizzanti</strong>: Produzione precoce ma necessitano cure intensive</li>
+                                    </ul>
+                                </li>
+                                <li><strong>STRESS RADICALI</strong>: Radici danneggiate o stressate riducono drasticamente la produttività</li>
+                                <li><strong>GESTIONE COLTURALE</strong>: Lavorazioni che favoriscono lo sviluppo radicale aumentano la produttività a lungo termine</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONSIGLI STUDIO -->
+            <div class="tips-section">
+                <h2 style="color: #0f5132;">💡 CONSIGLI STUDIO</h2>
+                <div class="tips-grid">
+                    <div class="tip-item">
+                        <strong>Visualizza:</strong><br>
+                        Disegna la sezione dell'apice radicale
+                    </div>
+                    <div class="tip-item">
+                        <strong>Collega:</strong><br>
+                        Radici ↔ Chioma ↔ Produzione
+                    </div>
+                    <div class="tip-item">
+                        <strong>Memorizza:</strong><br>
+                        Le 4 funzioni principali
+                    </div>
+                    <div class="tip-item">
+                        <strong>Ragiona:</strong><br>
+                        Portainnesto = strategia agronomica moderna
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
